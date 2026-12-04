@@ -1,16 +1,16 @@
- <!-- Ima make the app blue webcore style all effort in the hero and the rest will be basic-->
 <!DOCTYPE html>
+<!-- Ima make the app blue webcore style all effort in the hero and the rest will be basic-->
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Portofolio core</title>
+	<title>Portfolio core</title>
 	<link rel="icon" type="image/png" href="imgs/favicon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=JetBrains+Mono:wght@400;500;700&family=Michroma&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 	<!-- Didnt know you could do this "cannonical" ima change the url when i get a real domain.Ts js the stuff for preview. -->
-	<link  rel="canonical" href="https://bastiion.netlify.app/">
+	<link rel="canonical" href="https://bastiion.netlify.app/">
 	<link rel="stylesheet" href="style.css">
 	<meta property="og:title" content="Bastion core">
 	<meta property="og:description" content="Its a portfolio of all the projects I made and will be making.">
@@ -20,7 +20,7 @@
 </head>
 <body>
     <!-- Coordinates mapping ima use id for the coords modified in js or ts. -->
-    <div class="coords mono" id="coords">X 000 Y 0000</div>
+    <div class="coords mono" id="coords">X 0000 Y 0000</div>
     <div class="guides">
         <div class="frame"></div>
         <div class="ticks-top"></div>
@@ -29,9 +29,10 @@
         <div class="cross" style="--x:1;--y:0"></div>
         <div class="cross" style="--x:0;--y:1"></div>
         <div class="cross" style="--x:1;--y:1"></div>
-        <span class="corner-arrow tl">&#8598;</span> <!-- ooh emojis use unicode harder than python but yh -->
-        <span class="corner-arrow tr">&#8599</span>
-        <span class="corner-arrow bl">&#8601;</span>
+        <span class="corner-arrow tl" aria-hidden="true">&#8598;</span> <!-- ooh emojis use unicode harder than python but yh -->
+        <span class="corner-arrow tr" aria-hidden="true">&#8599;</span>
+        <span class="corner-arrow bl" aria-hidden="true">&#8601;</span>
+        <span class="corner-arrow br" aria-hidden="true">&#8600;</span>
     </div>
     <!-- Header is the upper part so nav bar bar etc -->
     <header>
@@ -44,7 +45,7 @@
         </nav>
         <div class="header-right">
             <button class="sound mono" id="sound" type="button">
-                <span class="bars"><i><i><i><i></i></i></i></i></span>
+                <span class="bars"><i></i><i></i><i></i><i></i></span>
                 <span id="soundText">Sound off</span>
             </button>
             <button class="menu-open mono" id="menuOpen" type="button">
@@ -58,9 +59,9 @@
         <div>
             <p class="mono menu-title">Index</p>
             <ol>
-                <li><a href=#about><span class="mono">01</span><b>About</b></a></li>
+                <li><a href="#about"><span class="mono">01</span><b>About</b></a></li>
                 <li><a href="#services"><span class="mono">02</span><b>Services</b></a></li>
-                <li><a href=#work><span class="mono">02</span><b>Work</b></a></li>
+                <li><a href="#work"><span class="mono">03</span><b>Work</b></a></li>
                 <li><a href="#contact"><span class="mono">04</span><b>Contact</b></a></li>
             </ol>
         </div>
@@ -87,14 +88,14 @@
           </div>
 
           <div class="poster-stage">
-            <div class="echo-stack echo-left" >
+            <div class="echo-stack echo-left" aria-hidden="true">
               <span class="echo-solid">FIND</span>
               <span class="echo-outline">FIND</span>
               <span class="echo-outline">FIND</span>
               <span class="echo-outline">FIND</span>
             </div>
 
-            <div class="echo-stack echo-right" >
+            <div class="echo-stack echo-right" aria-hidden="true">
               <span class="echo-solid">PEACE</span>
               <span class="echo-solid">PEACE</span>
               <span class="echo-outline">PEACE</span>
@@ -117,7 +118,7 @@
                 <span class="tag mono">[ 01 / HERO ]</span>
               </div>
             </div>
-            <canvas class="title-blue" id="titleBlueCanvas" ></canvas>
+            <canvas class="title-blue" id="titleBlueCanvas" aria-hidden="true"></canvas>
 
             <canvas class="cards" id="frontCards"></canvas>
           </div>
@@ -131,19 +132,19 @@
               <div class="spec-block">
                 <span class="spec-k mono">NAME <i>DEV</i></span>
                 <strong class="spec-v">BASTIEN MASSOL</strong>
-                <span class="spec-rule" ></span>
+                <span class="spec-rule" aria-hidden="true"></span>
               </div>
             </div>
-  <
+
             <div class="spec-cell spec-bio">
               <div class="spec-bio-top">
                 <span class="spec-micro mono">PORTFOLIO // 01<br>STATUS // OPEN</span>
-                <p class="tagline">I DESIGN AND DEVELOP FAST AND SUSTAINABLE<br>WEBSITES AND SOSFTWARES<br>THAT VALUE USABLITY<br>AND EFFICIENCY</p>
+                <p class="tagline">I MAKE COOL PROJECTS<br>TO HELP OUT THE COMMUNITY<br>AND MAKE SOMETHING<br>OUT OF MYSELF.</p>
               </div>
-              <div class="spec-display" >CREATIVE DEV</div>
+              <div class="spec-display" aria-hidden="true">CREATIVE DEV</div>
             </div>
 
-            <div class="spec-cell spec-active" >
+            <div class="spec-cell spec-active" aria-hidden="true">
               <div class="chk-col">
                 <span class="chk-b">2</span>
                 <span class="chk-w">0</span>
@@ -161,7 +162,7 @@
             </div>
 
             <div class="spec-cell spec-focus">
-              <svg class="focus-lines" viewBox="0 0 100 100" preserveAspectRatio="none" >
+              <svg class="focus-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <line x1="58" y1="22" x2="72" y2="52" />
                 <line x1="72" y1="52" x2="46" y2="84" />
               </svg>
@@ -175,18 +176,18 @@
                 <div class="focus-row focus-row-3">
                   <span class="tf-item">CREATIVE DEV<i class="sq-node"></i></span>
                 </div>
-                <span class="tf-frame" id="tfFrame" >
+                <span class="tf-frame" id="tfFrame" aria-hidden="true">
                   <i class="tf-c tl"></i>
                   <i class="tf-c tr"></i>
                   <i class="tf-c bl"></i>
                   <i class="tf-c br"></i>
                 </span>
               </div>
-              <span class="spec-arrow" >&#8600;</span>
+              <span class="spec-arrow" aria-hidden="true">&#8600;</span>
             </div>
 
             <div class="spec-cell spec-term">
-              <ul class="term-list mono" >
+              <ul class="term-list mono" aria-hidden="true">
                 <li>&gt;FRAME</li>
                 <li>&gt;FOCUS</li>
                 <li>&gt;MOTION</li>
@@ -195,7 +196,7 @@
                 <li>&gt;SYSTEMS</li>
               </ul>
               <a class="work-link mono" href="#work">See the work &darr;</a>
-              <span class="term-arrow" >&#8600;</span>
+              <span class="term-arrow" aria-hidden="true">&#8600;</span>
             </div>
           </div>
         </div>
