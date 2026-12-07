@@ -1,6 +1,6 @@
 <div align="center">
 
-![Re:Beats Banner](img/ss4.png)
+![Portfolio Banner](imgs/ss4.png)
 
 # Re:Beats
 
