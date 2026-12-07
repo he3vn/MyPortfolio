@@ -2,7 +2,7 @@
 
 ![Portfolio Banner](imgs/ss4.png)
 
-# Re:Beats
+# Portfolio
 
 **My work portfolio**  
 *Made with TypeScript, HTML, and CSS*
