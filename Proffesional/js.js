@@ -23,7 +23,7 @@ photo.src = images[0];
 setInterval(() => {
   imgIndex = (imgIndex + 1) % images.length;
   photo.src = images[imgIndex];
-},500);
+},900);
 
 let wordIndex = 0;
 
