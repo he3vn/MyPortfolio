@@ -1,3 +1,56 @@
+// Cominvi-style preloader & expanding hero reveal
+const loader = document.getElementById("loader");
+const loaderWrap = document.getElementById("loaderWrap");
+const iconBox = loaderWrap.querySelector(".loader-icon-box");
+const loaderTextBox = document.getElementById("loaderTextBox");
+const loaderText = document.getElementById("loaderText");
+const loaderFrame = document.getElementById("loaderFrame");
+
+const textWidth = loaderTextBox.offsetWidth;
+const fullWidth = iconBox.offsetWidth + textWidth;
+
+loaderWrap.style.width = iconBox.offsetWidth + "px";
+
+
+requestAnimationFrame(() => {
+  iconBox.classList.add("is-in");
+});
+
+setTimeout(() => {
+  loaderWrap.classList.add("has-outline");
+  loaderWrap.style.width = fullWidth + "px";
+  loaderText.classList.add("is-in");
+}, 800);
+
+setTimeout(() => {
+  loaderWrap.style.justifyContent = "flex-end";
+  loaderWrap.style.transition = "width 0.4s cubic-bezier(0.6, 0, 0, 1)";
+  loaderWrap.style.width = textWidth + "px";
+}, 1650);
+
+setTimeout(() => {
+  const rect = loaderWrap.getBoundingClientRect();
+  loaderFrame.style.width = rect.width + "px";
+  loaderFrame.style.height = rect.height + "px";
+  loaderFrame.style.opacity = "1";
+
+  loaderWrap.classList.remove("has-outline");
+  iconBox.style.display = "none";
+  loader.classList.add("is-revealing");
+  loaderText.classList.add("is-out");
+
+  requestAnimationFrame(() => {
+    loaderFrame.classList.add("is-open");
+    loaderFrame.style.width = "calc(100vw + 48px)";
+    loaderFrame.style.height = "calc(100vh + 48px)";
+    document.body.classList.add("hero-enter");
+  });
+}, 2150);
+
+setTimeout(() => {
+  loader.remove();
+}, 4000);
+
 const photo = document.getElementById("photo");
 const slot = document.getElementById("slot");
 const track = document.getElementById("track");
@@ -23,7 +76,8 @@ photo.src = images[0];
 setInterval(() => {
   imgIndex = (imgIndex + 1) % images.length;
   photo.src = images[imgIndex];
-},900);
+}, 180);
+
 
 let wordIndex = 0;
 
