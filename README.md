@@ -39,7 +39,9 @@ Services/What I do: Its basically what i do web and sotware
 Work: Its my 4 current favortie repos
 
 Contact : There is X,Discord and Github
+## Ai disclosure
 
+Used it to make part of web system/the card logos changing the color to blue but used it less this time.
 
 ## Thanks
 
