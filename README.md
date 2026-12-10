@@ -3,7 +3,7 @@
 
 ![Portfolio Banner](imgs/ss4.png)
 
-# Portfolio
+#  My Portfolio
 
 **My work portfolio**  
 *Made with JavaScript, HTML, and CSS*
@@ -28,7 +28,7 @@ My portfolio is built with html ts and css. The hardest thing was really the des
 ## How to run it
 Its mostly static so you can js open index.html or a web server locally but its better index.html download the repo and then use it or try it here: https://bastiien.pages.dev/
 
-## What I built it
+## What I built
 
 Hero: Its cards svgs with js imgs i ran through ai to make it blue and in card format and it js hovers around me it js looks cool
 
@@ -40,18 +40,6 @@ Work: Its my 4 current favortie repos
 
 Contact : There is X,Discord and Github
 
-## Project structure
-
-```
-d2/
-├── index.html          # all the markup and section content
-├── style.css           # styling, layout and responsive rules
-├── app.js              # cursor, canvas cards, menu and contact interactions
-├── webcoreblue.mp4     # background video for the About section
-├── images 3.jpeg       # thumbnail for the HackClubbieHakari project
-├── fonts/              # local font files
-└── imgs/               # icons, project art and the README banner
-```
 
 ## Thanks
 
