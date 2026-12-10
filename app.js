@@ -1,25 +1,25 @@
 const iconFiles = {
-  'Re:Zero': 'imgs/icon-rezero.png',
-  Figma: 'imgs/icon-figma.png',
-  'VS Code': 'imgs/icon-vscode.png',
-  'Hack Club': 'imgs/icon-hackclub.png',
-  Arch: 'imgs/icon-arch.png',
-  Magnific: 'imgs/icon-magnific.png',
-  Framer: 'imgs/icon-framer.png',
-  Meta: 'imgs/icon-meta.png',
-  Adobe: 'imgs/icon-adobe.png'
+  JavaScript: 'imgs/icon-js.svg',
+  Python: 'imgs/icon-python.svg',
+  Rust: 'imgs/icon-rust.svg',
+  TypeScript: 'imgs/icon-ts.svg',
+  CSS: 'imgs/icon-css.svg',
+  Java: 'imgs/icon-java.svg',
+  HTML: 'imgs/icon-html.svg',
+  Figma: 'imgs/icon-figma.svg',
+  Framer: 'imgs/icon-framer.svg'
 };
 
 const cards = [
-  { name: 'Framer', num: 7 },
-  { name: 'Magnific', num: 6 },
-  { name: 'Arch', num: 5 },
-  { name: 'Hack Club', num: 4 },
-  { name: 'Adobe', num: 10 },
-  { name: 'Meta', num: 9 },
-  { name: 'Re:Zero', num: 1 },
-  { name: 'Figma', num: 2 },
-  { name: 'VS Code', num: 3 }
+  { name: 'JavaScript', num: 0 },
+  { name: 'Python', num: 1 },
+  { name: 'Rust', num: 2 },
+  { name: 'TypeScript', num: 3 },
+  { name: 'CSS', num: 4 },
+  { name: 'Java', num: 5 },
+  { name: 'HTML', num: 6 },
+  { name: 'Figma', num: 7 },
+  { name: 'Framer', num: 8 }
 ];
 
 const backCanvas = document.getElementById('backCards');
@@ -35,8 +35,9 @@ const cursorBox = document.getElementById('cursor');
 const cursorLabel = document.getElementById('cursorTag');
 const selectionBoxElement = document.getElementById('cursorSel');
 const sizeLabel = document.getElementById('cursorDims');
-const soundButton = document.getElementById('sound');
-const soundText = document.getElementById('soundText');
+const contactWrap = document.getElementById('contactWrap');
+const contactBtn = document.getElementById('contactBtn');
+const contactMenu = document.getElementById('contactMenu');
 const menuButton = document.getElementById('menuOpen');
 const mobileMenu = document.getElementById('mobileMenu');
 const focusList = document.getElementById('heroSub');
@@ -47,7 +48,7 @@ const maskImage = new Image();
 maskImage.src = 'imgs/person-mask.png';
 
 let cardImages = [];
-let screenWidth = window.innerWidth;
+let screenWidth = document.documentElement.clientWidth;
 let screenHeight = window.innerHeight;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 let mouseOffsetX = 0;
@@ -100,84 +101,75 @@ function createCardImage(name, num) {
     context.fillRect(size - 26, 18, 9, 9);
 
     if (iconImage) {
-      const iconSize = 96;
+      const iconSize = 128;
       context.save();
       context.globalCompositeOperation = 'multiply';
-      context.drawImage(iconImage, (size - iconSize) / 2, size / 2 - iconSize / 2 - 26, iconSize, iconSize);
+      context.drawImage(iconImage, (size - iconSize) / 2, size / 2 - iconSize / 2 - 20, iconSize, iconSize);
       context.restore();
     }
 
-    context.fillStyle = '#0000FF';
+    const labelText = name.toUpperCase();
     let fontSize = 26;
     context.font = `800 ${fontSize}px Syne, Satoshi, Arial, sans-serif`;
-    while (context.measureText(name).width > size - 44 && fontSize > 16) {
-      fontSize -= 2;
+    while (context.measureText(labelText).width > size - 36 && fontSize > 11) {
+      fontSize -= 1;
       context.font = `800 ${fontSize}px Syne, Satoshi, Arial, sans-serif`;
     }
     context.textAlign = 'center';
-    context.fillText(name.toUpperCase(), size / 2, size / 2 + 66);
+    context.fillText(labelText, size / 2, size / 2 + 66);
   }
 
   paintFace(null);
   const iconImage = new Image();
   iconImage.onload = () => paintFace(iconImage);
   iconImage.src = iconFiles[name];
-
   return canvas;
 }
 
 function drawBlueTitle() {
   if (!maskImage.complete || !maskImage.naturalWidth) return;
-
-  const person = personBox ? personBox.querySelector('.person') : null;
-  const imText = heroTitle ? heroTitle.querySelector('.im') : null;
-  const nameText = heroTitle ? heroTitle.querySelector('.name') : null;
+  const person = personBox.querySelector('.person');
+  const imText = heroTitle.querySelector('.im');
+  const nameText = heroTitle.querySelector('.name');
   if (!person || !imText || !nameText) return;
 
-  const savedPersonTransform = personBox.style.transform;
-  const savedTitleTransform = heroTitle.style.transform;
+  const savedPerson = personBox.style.transform;
+  const savedTitle = heroTitle.style.transform;
   personBox.style.transform = 'none';
   heroTitle.style.transform = 'none';
 
+  const heroRect = titleCanvas.getBoundingClientRect();
   const personRect = person.getBoundingClientRect();
   const imRect = imText.getBoundingClientRect();
   const nameRect = nameText.getBoundingClientRect();
-  const imStyle = getComputedStyle(imText);
-  const nameStyle = getComputedStyle(nameText);
 
-  personBox.style.transform = savedPersonTransform;
-  heroTitle.style.transform = savedTitleTransform;
+  personBox.style.transform = savedPerson;
+  heroTitle.style.transform = savedTitle;
 
-  const maskWidth = personRect.width;
-  const maskHeight = personRect.height || maskWidth * (maskImage.naturalHeight / maskImage.naturalWidth);
+  function drawText(el, rect) {
+    const s = getComputedStyle(el);
+    titleContext.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    if ('letterSpacing' in titleContext) titleContext.letterSpacing = s.letterSpacing;
+    titleContext.fillText(el.textContent, rect.left - heroRect.left, rect.top - heroRect.top);
+  }
 
+  const maskHeight = personRect.height || personRect.width * (maskImage.naturalHeight / maskImage.naturalWidth);
   titleContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   titleContext.clearRect(0, 0, screenWidth, screenHeight);
 
   titleContext.save();
   titleContext.fillStyle = '#0000FF';
   titleContext.textBaseline = 'top';
-
-  titleContext.font = `${imStyle.fontWeight} ${imStyle.fontSize} ${imStyle.fontFamily}`;
-  if ('letterSpacing' in titleContext) titleContext.letterSpacing = imStyle.letterSpacing;
-  titleContext.fillText(imText.textContent, imRect.left, imRect.top);
-
-  titleContext.font = `${nameStyle.fontWeight} ${nameStyle.fontSize} ${nameStyle.fontFamily}`;
-  if ('letterSpacing' in titleContext) titleContext.letterSpacing = nameStyle.letterSpacing;
-  titleContext.fillText(nameText.textContent, nameRect.left, nameRect.top);
+  drawText(imText, imRect);
+  drawText(nameText, nameRect);
 
   titleContext.globalCompositeOperation = 'destination-in';
-  titleContext.drawImage(maskImage, personRect.left, personRect.top, maskWidth, maskHeight);
+  titleContext.drawImage(maskImage, personRect.left - heroRect.left, personRect.top - heroRect.top, personRect.width, maskHeight);
 
   titleContext.globalCompositeOperation = 'destination-over';
   titleContext.fillStyle = '#FFFFFF';
-  titleContext.font = `${imStyle.fontWeight} ${imStyle.fontSize} ${imStyle.fontFamily}`;
-  if ('letterSpacing' in titleContext) titleContext.letterSpacing = imStyle.letterSpacing;
-  titleContext.fillText(imText.textContent, imRect.left, imRect.top);
-
-  titleContext.font = `${nameStyle.fontWeight} ${nameStyle.fontSize} ${nameStyle.fontFamily}`;
-  if ('letterSpacing' in titleContext) titleContext.letterSpacing = nameStyle.letterSpacing;
-  titleContext.fillText(nameText.textContent, nameRect.left, nameRect.top);
+  drawText(imText, imRect);
+  drawText(nameText, nameRect);
   titleContext.restore();
 }
 
@@ -185,15 +177,13 @@ maskImage.onload = drawBlueTitle;
 window.addEventListener('load', drawBlueTitle);
 
 function handleResize() {
-  screenWidth = window.innerWidth;
+  screenWidth = document.documentElement.clientWidth;
   screenHeight = window.innerHeight;
   pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  backCanvas.width = Math.round(screenWidth * pixelRatio);
-  backCanvas.height = Math.round(screenHeight * pixelRatio);
-  frontCanvas.width = Math.round(screenWidth * pixelRatio);
-  frontCanvas.height = Math.round(screenHeight * pixelRatio);
-  titleCanvas.width = Math.round(screenWidth * pixelRatio);
-  titleCanvas.height = Math.round(screenHeight * pixelRatio);
+  [backCanvas, frontCanvas, titleCanvas].forEach((canvas) => {
+    canvas.width = Math.round(screenWidth * pixelRatio);
+    canvas.height = Math.round(screenHeight * pixelRatio);
+  });
   drawBlueTitle();
 }
 //I HAVE TO DO MATTHSSSS FOR CARDS???
@@ -201,13 +191,10 @@ function moveCard(card, index, deltaSeconds, centerX, centerY, radius, tiltX, ti
   const angle = orbitAngle + (index / cards.length) * Math.PI * 2;
   const ringX = Math.cos(angle) * radius;
   const ringZ = Math.sin(angle) * radius;
-
   const tiltedY = -ringZ * Math.sin(tiltX);
-  const tiltedZ = ringZ * Math.cos(tiltX);
-
+  const z = ringZ * Math.cos(tiltX);
   const x = ringX * Math.cos(tiltZ) - tiltedY * Math.sin(tiltZ);
   const y = ringX * Math.sin(tiltZ) + tiltedY * Math.cos(tiltZ);
-  const z = tiltedZ;
 
   const hoverGoal = index === hoveredCardIndex ? 1 : 0;
   card.hoverAmount += (hoverGoal - card.hoverAmount) * (1 - Math.exp(-deltaSeconds * 12));
@@ -221,32 +208,23 @@ function moveCard(card, index, deltaSeconds, centerX, centerY, radius, tiltX, ti
 
   const cameraDistance = radius * 3.4;
   const perspective = cameraDistance / (cameraDistance - z);
-  const screenX = centerX + x * perspective;
-  const screenY = centerY + y * perspective;
   const cardSize = baseSize * perspective * (1 + 0.24 * card.hoverAmount);
-
   const turnAngle = Math.cos(angle) * 0.85 + clickSpinAngle;
   const widthScale = Math.max(0.28, Math.abs(Math.cos(turnAngle)));
   const skew = Math.sin(turnAngle) * 0.14;
-  const depthFactor = (z / radius + 1) * 0.5;
 
   card.depth = z;
   card.inFront = z > 0;
-  card.screenX = screenX;
-  card.screenY = screenY;
+  card.screenX = centerX + x * perspective;
+  card.screenY = centerY + y * perspective;
   card.drawSize = cardSize;
   card.widthScale = widthScale;
   card.skew = skew;
-  card.opacity = 0.62 + depthFactor * 0.38;
+  card.opacity = 0.62 + ((z / radius + 1) * 0.5) * 0.38;
 
   const halfWidth = (cardSize * widthScale) / 2;
   const halfHeight = cardSize / 2 + Math.abs(skew) * (cardSize / 2);
-  card.bounds = {
-    x: screenX - halfWidth,
-    y: screenY - halfHeight,
-    width: halfWidth * 2,
-    height: halfHeight * 2
-  };
+  card.bounds = { x: card.screenX - halfWidth, y: card.screenY - halfHeight, width: halfWidth * 2, height: halfHeight * 2 };
 }
 
 function drawCard(context, card, image) {
@@ -259,7 +237,6 @@ function drawCard(context, card, image) {
 }
 
 function findHoveredCard(mouseX, mouseY) {
-  const padding = 10;
   let closestIndex = -1;
   let closestDepth = -Infinity;
 
@@ -267,13 +244,10 @@ function findHoveredCard(mouseX, mouseY) {
     const card = cards[i];
     if (!card.bounds) continue;
     const box = card.bounds;
-    const hoverMargin = i === hoveredCardIndex ? 1.25 : 1;
-    const halfWidth = (box.width * 0.5 + padding) * hoverMargin;
-    const halfHeight = (box.height * 0.5 + padding) * hoverMargin;
-    const boxCenterX = box.x + box.width * 0.5;
-    const boxCenterY = box.y + box.height * 0.5;
-
-    if (Math.abs(mouseX - boxCenterX) <= halfWidth && Math.abs(mouseY - boxCenterY) <= halfHeight && card.depth > closestDepth) {
+    const margin = i === hoveredCardIndex ? 1.25 : 1;
+    const halfW = (box.width * 0.5 + 10) * margin;
+    const halfH = (box.height * 0.5 + 10) * margin;
+    if (Math.abs(mouseX - (box.x + box.width * 0.5)) <= halfW && Math.abs(mouseY - (box.y + box.height * 0.5)) <= halfH && card.depth > closestDepth) {
       closestDepth = card.depth;
       closestIndex = i;
     }
@@ -295,10 +269,11 @@ function updateSelectionBox() {
       targetBox = { x: rect.left - 4, y: rect.top - 4, width: rect.width + 8, height: rect.height + 8 };
     }
   } else {
-    hoveredCardIndex = findHoveredCard(pointerX, pointerY);
+    const heroTop = backCanvas.getBoundingClientRect().top;
+    hoveredCardIndex = findHoveredCard(pointerX, pointerY - heroTop);
     if (hoveredCardIndex >= 0) {
       const box = cards[hoveredCardIndex].bounds;
-      targetBox = { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 };
+      targetBox = { x: box.x - 4, y: box.y + heroTop - 4, width: box.width + 8, height: box.height + 8 };
     }
   }
 
@@ -353,22 +328,16 @@ function animate(now) {
   const centerX = screenWidth * 0.49 + smoothOffsetX * 10;
   const centerY = (isMobile ? screenHeight * 0.31 : screenHeight * 0.30) + smoothOffsetY * 6;
   const radius = isMobile ? screenWidth * 0.34 : Math.min(screenWidth * 0.30, screenHeight * 0.48, 420);
-  const tiltX = 0.22;
-  const tiltZ = isMobile ? 0.08 : 0.16;
   const baseSize = Math.min(screenWidth * 0.088, screenHeight * 0.145, 138);
 
-  const drawOrder = [];
-  for (let i = 0; i < cards.length; i++) {
-    moveCard(cards[i], i, deltaSeconds, centerX, centerY, radius, tiltX, tiltZ, baseSize);
-    drawOrder.push(i);
-  }
-  drawOrder.sort((a, b) => cards[a].depth - cards[b].depth);
+  const drawOrder = cards.map((_, i) => {
+    moveCard(cards[i], i, deltaSeconds, centerX, centerY, radius, 0.22, isMobile ? 0.08 : 0.16, baseSize);
+    return i;
+  }).sort((a, b) => cards[a].depth - cards[b].depth);
 
-  for (let i = 0; i < drawOrder.length; i++) {
-    const cardIndex = drawOrder[i];
-    const card = cards[cardIndex];
-    drawCard(card.inFront ? frontContext : backContext, card, cardImages[cardIndex]);
-  }
+  drawOrder.forEach((i) => {
+    drawCard(cards[i].inFront ? frontContext : backContext, cards[i], cardImages[i]);
+  });
 
   updateSelectionBox();
   requestAnimationFrame(animate);
@@ -383,12 +352,8 @@ window.addEventListener('pointermove', (event) => {
   mouseOffsetX = (event.clientX / screenWidth - 0.5) * 2;
   mouseOffsetY = (event.clientY / screenHeight - 0.5) * 2;
 
-  const gridX = String(Math.round((event.clientX / screenWidth) * 24)).padStart(4, '0');
-  const gridY = String(Math.round((event.clientY / screenHeight) * 14)).padStart(4, '0');
-  const pixelX = String(Math.round(event.clientX)).padStart(4, '0');
-  const pixelY = String(Math.round(event.clientY)).padStart(4, '0');
-  coordsBox.textContent = `X ${gridX} Y ${gridY}`;
-  cursorLabel.textContent = `X ${pixelX} Y ${pixelY}`;
+  coordsBox.textContent = `X ${String(Math.round((event.clientX / screenWidth) * 24)).padStart(4, '0')} Y ${String(Math.round((event.clientY / screenHeight) * 14)).padStart(4, '0')}`;
+  cursorLabel.textContent = `X ${String(Math.round(event.clientX)).padStart(4, '0')} Y ${String(Math.round(event.clientY)).padStart(4, '0')}`;
 
   const element = document.elementFromPoint(event.clientX, event.clientY);
   hoveredElement = element ? element.closest('a, button') : null;
@@ -414,14 +379,14 @@ window.addEventListener('pointerup', () => {
   selectionBoxElement.classList.remove('is-down');
 });
 
-function startFocusBox() {
+if (focusList && focusFrame && focusItems.length) {
   let activeIndex = 0;
   let isPaused = false;
 
   function moveFrameTo(index) {
     const item = focusItems[index];
     if (!item) return;
-    focusItems.forEach((element, i) => element.classList.toggle('is-active', i === index));
+    focusItems.forEach((el, i) => el.classList.toggle('is-active', i === index));
     focusFrame.style.transform = `translate3d(${item.offsetLeft}px, ${item.offsetTop}px, 0)`;
     focusFrame.style.width = `${item.offsetWidth}px`;
     focusFrame.style.height = `${item.offsetHeight}px`;
@@ -429,68 +394,34 @@ function startFocusBox() {
   }
 
   focusItems.forEach((item, index) => {
-    item.addEventListener('pointerenter', () => {
-      isPaused = true;
-      activeIndex = index;
-      moveFrameTo(index);
-    });
-    item.addEventListener('pointerleave', () => {
-      isPaused = false;
-    });
+    item.addEventListener('pointerenter', () => { isPaused = true; activeIndex = index; moveFrameTo(index); });
+    item.addEventListener('pointerleave', () => { isPaused = false; });
   });
 
   window.addEventListener('resize', () => moveFrameTo(activeIndex));
   document.fonts.ready.then(() => moveFrameTo(0));
   setInterval(() => {
-    if (isPaused) return;
-    activeIndex = (activeIndex + 1) % focusItems.length;
-    moveFrameTo(activeIndex);
+    if (!isPaused) {
+      activeIndex = (activeIndex + 1) % focusItems.length;
+      moveFrameTo(activeIndex);
+    }
   }, 2600);
 }
 
-if (focusList && focusFrame && focusItems.length) {
-  startFocusBox();
-}
+contactBtn.addEventListener('click', () => {
+  contactMenu.hidden = !contactMenu.hidden;
+});
 
-let audioContext = null;
-let gainNode = null;
-let soundOn = false;
-
-soundButton.addEventListener('click', () => {
-  soundOn = !soundOn;
-  soundButton.classList.toggle('playing', soundOn);
-  soundText.textContent = soundOn ? 'Sound on' : 'Sound off';
-
-  if (soundOn) {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const tone1 = audioContext.createOscillator();
-      const tone2 = audioContext.createOscillator();
-      const filter = audioContext.createBiquadFilter();
-      gainNode = audioContext.createGain();
-      tone1.type = 'sine';
-      tone2.type = 'triangle';
-      tone1.frequency.value = 55;
-      tone2.frequency.value = 82.41;
-      filter.type = 'lowpass';
-      filter.frequency.value = 180;
-      gainNode.gain.value = 0.001;
-      tone1.connect(filter);
-      tone2.connect(filter);
-      filter.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      tone1.start();
-      tone2.start();
-    }
-    if (audioContext.state === 'suspended') audioContext.resume();
-    gainNode.gain.setTargetAtTime(0.06, audioContext.currentTime, 0.3);
-  } else if (audioContext && gainNode) {
-    gainNode.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.2);
-  }
+document.addEventListener('click', (event) => {
+  if (!contactWrap.contains(event.target)) contactMenu.hidden = true;
 });
 
 menuButton.addEventListener('click', () => {
   mobileMenu.hidden = !mobileMenu.hidden;
+});
+
+mobileMenu.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => { mobileMenu.hidden = true; });
 });
 
 window.addEventListener('resize', handleResize);
@@ -502,14 +433,5 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     cardImages = cards.map((card) => createCardImage(card.name, card.num));
     drawBlueTitle();
-    if (focusList && focusFrame && focusItems.length) {
-      const activeIndex = Math.max(0, focusItems.findIndex((item) => item.classList.contains('is-active')));
-      const item = focusItems[activeIndex];
-      if (item) {
-        focusFrame.style.transform = `translate3d(${item.offsetLeft}px, ${item.offsetTop}px, 0)`;
-        focusFrame.style.width = `${item.offsetWidth}px`;
-        focusFrame.style.height = `${item.offsetHeight}px`;
-      }
-    }
   });
 }
